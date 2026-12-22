@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stüdyom — Koyu Sinema Paneli</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#050607;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#f4f1ea}
+  .phone{max-width:430px;margin:0 auto;min-height:100vh;background:radial-gradient(120% 60% at 50% -10%,#2a2118 0%,#0b0c0e 55%);padding:18px 16px 96px;position:relative}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .logo{font-size:22px;font-weight:800;letter-spacing:.5px}
+  .logo span{color:#e8b34b}
+  .quota{font-size:12px;background:#17191d;border:1px solid #2b2e35;border-radius:999px;padding:7px 11px;color:#cfd3da}
+  .quota b{color:#e8b34b}
+  .hero{border-radius:22px;padding:22px;background:linear-gradient(160deg,rgba(232,179,75,.20),rgba(20,22,27,.92) 55%),linear-gradient(120deg,#3a2c1c,#14161b);border:1px solid #33302a;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .hero h1{font-size:27px;line-height:1.15;margin-bottom:8px}
+  .hero p{color:#c9cdd6;font-size:14px;line-height:1.5;margin-bottom:16px}
+  .bigbtn{display:block;width:100%;border:0;border-radius:16px;padding:17px;font-size:17px;font-weight:800;letter-spacing:.6px;background:linear-gradient(180deg,#f3c563,#dd9f2e);color:#241a05;cursor:pointer;box-shadow:0 10px 24px rgba(221,159,46,.35)}
+  .ghostbtn{display:block;width:100%;margin-top:10px;border:1px solid #3a3e47;border-radius:16px;padding:14px;font-size:15px;font-weight:700;background:rgba(255,255,255,.04);color:#f4f1ea;cursor:pointer}
+  h2{font-size:17px;margin:24px 0 12px}
+  .sub{color:#9aa1ad;font-size:13px;margin-top:-6px;margin-bottom:12px}
+  .card{background:#14161b;border:1px solid #262a32;border-radius:18px;padding:16px;margin-bottom:12px}
+  .poster{height:120px;border-radius:14px;margin-bottom:12px;background:linear-gradient(140deg,#5b3a1e,#1c1f27 60%),radial-gradient(80% 100% at 80% 0%,rgba(232,179,75,.5),transparent);display:flex;align-items:flex-end;padding:14px}
+  .poster b{font-size:20px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  .meta{color:#9aa1ad;font-size:13px;line-height:1.55}
+  .bar{height:8px;background:#262a32;border-radius:99px;overflow:hidden;margin:10px 0 6px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#dd9f2e,#f3c563);border-radius:99px}
+  .row{display:flex;gap:10px}
+  .row>*{flex:1}
+  .chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:5px 10px;background:#22252d;color:#cfd3da;margin:0 6px 8px 0;border:1px solid #30343f}
+  .chip.on{background:#e8b34b;color:#241a05;border-color:#e8b34b}
+  .gates{display:flex;justify-content:space-between;text-align:center;margin:6px 0 2px}
+  .gate{flex:1;font-size:11px;color:#9aa1ad}
+  .gate i{display:flex;width:34px;height:34px;margin:0 auto 6px;border-radius:50%;align-items:center;justify-content:center;background:#22252d;border:1px solid #333845;font-style:normal;font-weight:800;color:#cfd3da}
+  .gate.done{color:#e8b34b}.gate.done i{background:#e8b34b;color:#241a05;border-color:#e8b34b}
+  .gate.now{color:#fff}.gate.now i{border-color:#e8b34b;color:#e8b34b;box-shadow:0 0 0 4px rgba(232,179,75,.15)}
+  textarea{width:100%;min-height:110px;border-radius:14px;border:1px solid #30343f;background:#0f1115;color:#f4f1ea;padding:14px;font-size:15px;line-height:1.5;resize:vertical}
+  .cast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .person{background:#14161b;border:1px solid #262a32;border-radius:18px;padding:14px;text-align:center}
+  .face{width:72px;height:72px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#241a05}
+  .person b{display:block;font-size:15px}
+  .person small{color:#9aa1ad;display:block;margin-top:3px;line-height:1.45}
+  .tag{color:#e8b34b;font-weight:800}
+  .shot{display:flex;gap:12px;background:#14161b;border:1px solid #262a32;border-radius:18px;padding:12px;margin-bottom:12px}
+  .thumb{flex:0 0 104px;height:78px;border-radius:12px;display:flex;align-items:flex-end;padding:8px;font-size:11px;font-weight:800;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  .shot b{font-size:14px}
+  .shot p{color:#aeb4c0;font-size:13px;line-height:1.45;margin:4px 0}
+  .status{font-size:11px;font-weight:800;border-radius:999px;padding:4px 9px;display:inline-block}
+  .ok{background:rgba(74,180,110,.18);color:#7fd79c}
+  .wait{background:rgba(232,179,75,.16);color:#e8b34b}
+  .queue{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #22252d;font-size:14px}
+  .queue:last-child{border-bottom:0}
+  .timeline{display:flex;gap:6px;margin:12px 0}
+  .clip{height:54px;border-radius:10px;background:linear-gradient(160deg,#3a2c1c,#1c1f27);border:1px solid #33302a;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#e8b34b}
+  .screen{display:none}.screen.active{display:block}
+  nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;background:rgba(10,11,14,.94);backdrop-filter:blur(10px);border-top:1px solid #262a32;display:flex;padding:10px 8px calc(10px + env(safe-area-inset-bottom))}
+  nav button{flex:1;background:none;border:0;color:#8b929f;font-size:11px;font-weight:700;cursor:pointer;padding:6px 0}
+  nav button i{display:block;font-style:normal;font-size:19px;margin-bottom:3px}
+  nav button.on{color:#e8b34b}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <div class="logo">STÜDYO<span>M</span></div>
+    <div class="quota">Ücretsiz kota <b>%72</b></div>
+  </div>
+
+  <!-- ANA EKRAN -->
+  <section class="screen active" id="s-home">
+    <div class="hero">
+      <h1>Hikâyeni yaz,<br>dizini çekelim.</h1>
+      <p>Karakterlerin, seslerin ve sahnelerin hep aynı kalır. Onay vermeden hiçbir plan üretilmez, kotan boşa gitmez.</p>
+      <button class="bigbtn" onclick="go('story')">DİZİYİ OLUŞTUR</button>
+      <button class="ghostbtn" onclick="go('story')">Sinema filmi başlat</button>
+    </div>
+
+    <h2>Devam eden projem</h2>
+    <div class="card">
+      <div class="poster"><b>Kayıp Mektup</b></div>
+      <div class="meta">Dizi · 25 bölüm · Bölüm süresi 2 dakika<br>3. bölüm storyboard onayı bekliyor</div>
+      <div class="bar"><i style="width:38%"></i></div>
+      <div class="meta">Sezon ilerlemesi %38</div>
+      <button class="ghostbtn" onclick="go('board')">Bölüme devam et</button>
+    </div>
+
+    <h2>Onay kapıları</h2>
+    <div class="card">
+      <div class="gates">
+        <div class="gate done"><i>✓</i>Hikâye</div>
+        <div class="gate done"><i>✓</i>Karakter</div>
+        <div class="gate now"><i>3</i>Storyboard</div>
+        <div class="gate"><i>4</i>Üretim</div>
+        <div class="gate"><i>5</i>Montaj</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HİKÂYE -->
+  <section class="screen" id="s-story">
+    <h2 style="margin-top:4px">Hikâyeni anlat Patron</h2>
+    <p class="sub">Kısa yazman yeterli. Bölümleri, sahneleri ve konuşmaları ben çıkarırım; sen onaylarsın.</p>
+    <textarea placeholder="Örnek: Küçük bir kasabada yaşayan genç bir kadın, 20 yıl önce kaybolan babasından gelen bir mektup bulur..."></textarea>
+    <h2>Tür</h2>
+    <div>
+      <span class="chip on">Dram</span><span class="chip">Aşk</span><span class="chip">Gizem</span><span class="chip">Aksiyon</span><span class="chip">Komedi</span><span class="chip">Tarihî</span>
+    </div>
+    <h2>Bölüm sayısı</h2>
+    <div>
+      <span class="chip">10</span><span class="chip on">25</span><span class="chip">50</span><span class="chip">100</span>
+    </div>
+    <h2>Bölüm süresi</h2>
+    <div>
+      <span class="chip">1 dakika</span><span class="chip on">2 dakika</span><span class="chip">5 dakika</span>
+    </div>
+    <h2>Ekran</h2>
+    <div>
+      <span class="chip on">Yatay 16:9</span><span class="chip">Dikey 9:16</span>
+    </div>
+    <button class="bigbtn" style="margin-top:14px" onclick="go('cast')">Hikâyeyi hazırla</button>
+  </section>
+
+  <!-- KARAKTERLER -->
+  <section class="screen" id="s-cast">
+    <h2 style="margin-top:4px">Karakterlerim</h2>
+    <p class="sub">Yüz ve ses bir kez onaylanır, her bölümde aynı kalır. Sahnede <span class="tag">@isim</span> diye çağırılır.</p>
+    <div class="cast">
+      <div class="person">
+        <div class="face" style="background:linear-gradient(150deg,#f3c563,#b97a1e)">E</div>
+        <b>Elif</b><small><span class="tag">@elif</span><br>Başrol · Ses onaylı ✓</small>
+        <button class="ghostbtn">Sesi dinle</button>
+      </div>
+      <div class="person">
+        <div class="face" style="background:linear-gradient(150deg,#9db4d0,#4d6484)">M</div>
+        <b>Murat</b><small><span class="tag">@murat</span><br>Başrol · Ses onaylı ✓</small>
+        <button class="ghostbtn">Sesi dinle</button>
+      </div>
+      <div class="person">
+        <div class="face" style="background:linear-gradient(150deg,#c9a7d8,#7a5590)">H</div>
+        <b>Hacer Ana</b><small><span class="tag">@hacer</span><br>Yan rol · Ses bekliyor</small>
+        <button class="ghostbtn">Ses seç</button>
+      </div>
+      <div class="person">
+        <div class="face" style="background:#22252d;color:#e8b34b;border:1px dashed #3a3e47">+</div>
+        <b>Yeni karakter</b><small>Fotoğraftan veya<br>tariften oluştur</small>
+        <button class="ghostbtn">Ekle</button>
+      </div>
+    </div>
+    <h2>Mekânlarım</h2>
+    <div class="card">
+      <span class="chip on">@eski-ev</span><span class="chip on">@kasaba-meydanı</span><span class="chip">@tren-istasyonu</span><span class="chip">+ Mekân ekle</span>
+      <div class="meta">Mekânlar da kayıtlıdır; ev her bölümde aynı ev olur.</div>
+    </div>
+    <button class="bigbtn" onclick="go('board')">Karakterleri onayla</button>
+  </section>
+
+  <!-- STORYBOARD -->
+  <section class="screen" id="s-board">
+    <h2 style="margin-top:4px">3. Bölüm · Storyboard</h2>
+    <p class="sub">12 plan · 2 dakika · Üretimden önce hepsini görürsün. Beğenmediğin planı tek başına değiştiririz.</p>
+    <div class="shot">
+      <div class="thumb" style="background:linear-gradient(150deg,#6b4a24,#1c1f27)">PLAN 1 · 8 sn</div>
+      <div><b>Kasaba meydanı, sabah</b><p>Geniş plan, yavaş yaklaşma. <span class="tag">@elif</span> elinde mektupla yürür.</p><span class="status ok">Onaylı</span></div>
+    </div>
+    <div class="shot">
+      <div class="thumb" style="background:linear-gradient(150deg,#44506b,#1c1f27)">PLAN 2 · 10 sn</div>
+      <div><b>Yakın plan, mektup</b><p>Elif: “Bu yazı… babamın yazısı.” Dudak uyumu açık.</p><span class="status ok">Onaylı</span></div>
+    </div>
+    <div class="shot">
+      <div class="thumb" style="background:linear-gradient(150deg,#5b3a4a,#1c1f27)">PLAN 3 · 9 sn</div>
+      <div><b>Eski evin kapısı</b><p><span class="tag">@murat</span> kapıda bekler, şaşkın bakar.</p><span class="status wait">Onay bekliyor</span></div>
+    </div>
+    <div class="row">
+      <button class="ghostbtn">Planı değiştir</button>
+      <button class="ghostbtn">Plan ekle</button>
+    </div>
+    <button class="bigbtn" style="margin-top:12px" onclick="go('queue')">Storyboard'u onayla, üretime gönder</button>
+  </section>
+
+  <!-- ÜRETİM -->
+  <section class="screen" id="s-queue">
+    <h2 style="margin-top:4px">Üretim kuyruğu</h2>
+    <p class="sub">Ücretsiz kota ile üretilir. Kota biterse kuyruk bekler, para istemez.</p>
+    <div class="card">
+      <div class="meta">Bu haftaki ücretsiz üretim gücü</div>
+      <div class="bar"><i style="width:72%"></i></div>
+      <div class="meta">%72 kaldı · Pazartesi yenilenir</div>
+    </div>
+    <div class="card">
+      <div class="queue"><span>Plan 1 · Kasaba meydanı</span><span class="status ok">Bitti ✓</span></div>
+      <div class="queue"><span>Plan 2 · Yakın plan mektup</span><span class="status ok">Bitti ✓</span></div>
+      <div class="queue"><span>Plan 3 · Eski evin kapısı</span><span class="status wait">Üretiliyor %64</span></div>
+      <div class="queue"><span>Plan 4-12</span><span class="status wait">Sırada</span></div>
+    </div>
+    <button class="ghostbtn">Biten planları izle</button>
+  </section>
+
+  <!-- MONTAJ -->
+  <section class="screen" id="s-edit">
+    <h2 style="margin-top:4px">Montaj</h2>
+    <p class="sub">Plan sırası, müzik ve altyazı burada. Bölüm bitince telefonuna indirirsin.</p>
+    <div class="card">
+      <div class="poster" style="height:170px"><b>▶ 3. Bölüm ön izleme</b></div>
+      <div class="timeline">
+        <div class="clip" style="flex:2">P1</div><div class="clip" style="flex:3">P2</div><div class="clip" style="flex:2">P3</div><div class="clip" style="flex:3">P4</div><div class="clip" style="flex:2">P5</div>
+      </div>
+      <div class="meta">Müzik: Duygusal piyano · Altyazı: Türkçe açık · Sesler: karakter sesleri kilitli</div>
+    </div>
+    <div class="row">
+      <button class="ghostbtn">Müzik değiştir</button>
+      <button class="ghostbtn">Altyazı düzenle</button>
+    </div>
+    <button class="bigbtn" style="margin-top:12px">Bölümü telefona indir</button>
+  </section>
+
+  <nav>
+    <button data-s="home" class="on" onclick="go('home')"><i>⌂</i>Ana ekran</button>
+    <button data-s="story" onclick="go('story')"><i>✎</i>Hikâye</button>
+    <button data-s="cast" onclick="go('cast')"><i>◉</i>Karakter</button>
+    <button data-s="board" onclick="go('board')"><i>▦</i>Storyboard</button>
+    <button data-s="queue" onclick="go('queue')"><i>▶</i>Üretim</button>
+    <button data-s="edit" onclick="go('edit')"><i>✂</i>Montaj</button>
+  </nav>
+</div>
+<script>
+  function go(id){
+    document.querySelectorAll('.screen').forEach(function(el){el.classList.remove('active')});
+    document.getElementById('s-'+id).classList.add('active');
+    document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.s===id)});
+    window.scrollTo(0,0);
+    if(window.hatchWidget&&window.hatchWidget.setState){window.hatchWidget.setState({screen:id});}
+  }
+  if(window.hatchWidget&&window.hatchWidget.getState){
+    window.hatchWidget.getState({screen:'home'}).then(function(st){if(st&&st.screen){go(st.screen);}});
+  }
+</script>
+</body>
+</html>
